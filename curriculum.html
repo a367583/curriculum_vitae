@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tristán Domínguez Gómez · Curriculum Vitae</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#101820;
+    --navy-soft:#1B2733;
+    --navy-soft2:#22303F;
+    --teal:#2BC4AE;
+    --teal-dim:#8FD9CE;
+    --copper:#E8985E;
+    --bg:#FAFAFA;
+    --card:#FFFFFF;
+    --line:#E6E8EB;
+    --text:#1B2733;
+    --muted:#5B6B7A;
+  }
+
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    font-family:'Inter', sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.55;
+  }
+
+  .mono{ font-family:'JetBrains Mono', monospace; }
+
+  a{ color:var(--teal-dim); text-decoration:none; }
+
+  .sheet{
+    max-width:1080px;
+    margin:0 auto;
+    background:var(--card);
+    box-shadow:0 30px 60px -30px rgba(16,24,32,0.25);
+  }
+
+  /* ── HEADER / TÍTULO ───────────────────────────── */
+  header.masthead{
+    background:var(--navy);
+    color:#fff;
+    padding:52px 56px 40px;
+    position:relative;
+    overflow:hidden;
+  }
+  header.masthead::before{
+    content:"";
+    position:absolute;
+    top:-40%; right:-8%;
+    width:420px; height:420px;
+    border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, rgba(43,196,174,0.16), transparent 70%);
+  }
+  .eyebrow{
+    font-size:12.5px;
+    letter-spacing:.18em;
+    color:var(--teal-dim);
+    text-transform:uppercase;
+    margin:0 0 14px;
+  }
+  .eyebrow .brk{ color:var(--copper); }
+  h1.name{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:clamp(30px, 4vw, 44px);
+    font-weight:700;
+    margin:0 0 8px;
+    letter-spacing:-.01em;
+    position:relative;
+  }
+  .role-tag{
+    font-size:16px;
+    color:#C9D3DC;
+    margin:0 0 26px;
+    font-weight:500;
+  }
+  .role-tag span{ color:var(--teal); font-weight:600; }
+
+  .contact-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:22px;
+    font-size:13.5px;
+    color:#B8C4CE;
+    position:relative;
+  }
+  .contact-row .item{ display:flex; align-items:center; gap:8px; }
+  .contact-row .ico{
+    width:16px; height:16px; flex-shrink:0;
+    color:var(--teal);
+  }
+  .contact-row .ico svg{ width:100%; height:100%; fill:none; stroke:currentColor; stroke-width:1.8; }
+
+  /* ── LAYOUT PRINCIPAL ───────────────────────────── */
+  .body-grid{
+    display:grid;
+    grid-template-columns:270px 1fr;
+  }
+
+  aside.sidebar{
+    background:var(--navy-soft);
+    color:#DCE3E9;
+    padding:40px 32px 48px;
+  }
+
+  main.content{
+    padding:44px 52px 52px;
+  }
+
+  .side-block + .side-block{ margin-top:34px; }
+
+  .side-h{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--teal);
+    margin:0 0 14px;
+    display:flex; align-items:center; gap:6px;
+  }
+  .side-h::before{ content:"//"; color:var(--copper); }
+
+  /* Habilidades: pills */
+  .pill-group{ display:flex; flex-wrap:wrap; gap:7px; }
+  .pill{
+    font-size:12px;
+    padding:5px 11px;
+    border-radius:20px;
+    background:var(--navy-soft2);
+    color:#D8E1E8;
+    border:1px solid rgba(255,255,255,.08);
+  }
+
+  .soft-list{ list-style:none; margin:0; padding:0; }
+  .soft-list li{
+    font-size:13px;
+    padding:6px 0;
+    border-bottom:1px dashed rgba(255,255,255,.1);
+    color:#CBD5DD;
+  }
+  .soft-list li:last-child{ border-bottom:none; }
+
+  /* Idiomas */
+  .lang-item{ margin-bottom:14px; }
+  .lang-item:last-child{ margin-bottom:0; }
+  .lang-top{
+    display:flex; justify-content:space-between; align-items:baseline;
+    font-size:13.5px; margin-bottom:6px;
+  }
+  .lang-name{ font-weight:600; color:#fff; }
+  .lang-level{ font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--teal-dim); }
+  .bar-track{
+    height:5px; border-radius:3px;
+    background:rgba(255,255,255,.1);
+    overflow:hidden;
+  }
+  .bar-fill{ height:100%; border-radius:3px; background:linear-gradient(90deg, var(--teal), var(--teal-dim)); }
+
+  /* Proyectos destacados */
+  .proj-card{
+    background:var(--navy-soft2);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:10px;
+    padding:12px 14px;
+    margin-bottom:10px;
+    font-size:12.5px;
+    color:#C9D3DC;
+  }
+  .proj-card:last-child{ margin-bottom:0; }
+  .proj-card b{ display:block; color:#fff; font-size:13px; margin-bottom:3px; }
+
+  /* ── CONTENIDO PRINCIPAL ────────────────────────── */
+  .sec{ margin-bottom:38px; }
+  .sec:last-child{ margin-bottom:0; }
+
+  .sec-h{
+    display:flex; align-items:baseline; gap:10px;
+    margin:0 0 16px;
+  }
+  .sec-h .idx{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--copper);
+  }
+  .sec-h h2{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:21px;
+    font-weight:600;
+    margin:0;
+    color:var(--navy);
+  }
+
+  .objetivo-text{
+    font-size:15px;
+    color:var(--text);
+    max-width:680px;
+  }
+
+  /* Timeline experiencia */
+  .timeline{
+    position:relative;
+    padding-left:26px;
+  }
+  .timeline::before{
+    content:"";
+    position:absolute;
+    left:5px; top:6px; bottom:6px;
+    width:1px;
+    background-image:linear-gradient(var(--line) 60%, transparent 40%);
+    background-size:1px 8px;
+  }
+  .tl-item{ position:relative; padding-bottom:30px; }
+  .tl-item:last-child{ padding-bottom:0; }
+  .tl-node{
+    position:absolute; left:-26px; top:3px;
+    width:11px; height:11px;
+    background:var(--card);
+    border:2px solid var(--teal);
+    transform:rotate(45deg);
+  }
+  .tl-item.current .tl-node{ background:var(--teal); }
+
+  .tl-top{
+    display:flex; justify-content:space-between; align-items:baseline;
+    flex-wrap:wrap; gap:6px 16px;
+    margin-bottom:4px;
+  }
+  .tl-role{ font-size:16px; font-weight:700; color:var(--navy); }
+  .tl-org{ font-size:14px; color:var(--teal); font-weight:600; }
+  .tl-date{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11.5px;
+    color:var(--muted);
+    background:#F0F2F4;
+    padding:3px 9px;
+    border-radius:20px;
+    white-space:nowrap;
+  }
+  .tl-list{ margin:8px 0 0; padding-left:18px; }
+  .tl-list li{ font-size:13.5px; color:var(--muted); margin-bottom:4px; }
+  .tl-list li:last-child{ margin-bottom:0; }
+
+  /* Educación */
+  .edu-grid{ display:flex; flex-direction:column; gap:18px; }
+  .edu-item{
+    display:flex; justify-content:space-between; gap:16px;
+    padding:16px 18px;
+    background:#F6F8F9;
+    border-radius:10px;
+    flex-wrap:wrap;
+  }
+  .edu-left b{ display:block; font-size:15px; color:var(--navy); margin-bottom:2px; }
+  .edu-left span{ font-size:13.5px; color:var(--muted); }
+  .edu-status{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    color:var(--navy);
+    background:var(--teal-dim);
+    padding:4px 10px;
+    border-radius:20px;
+    align-self:flex-start;
+    white-space:nowrap;
+  }
+
+  footer.note{
+    padding:18px 52px 26px;
+    font-size:11.5px;
+    color:var(--muted);
+    border-top:1px solid var(--line);
+  }
+
+  @media (max-width: 760px){
+    .body-grid{ grid-template-columns:1fr; }
+    header.masthead, main.content{ padding-left:28px; padding-right:28px; }
+    aside.sidebar{ padding-left:28px; padding-right:28px; }
+    footer.note{ padding-left:28px; padding-right:28px; }
+  }
+
+  @media print{
+    body{ background:#fff; }
+    .sheet{ box-shadow:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="sheet">
+
+  <!-- ============ TÍTULO / ENCABEZADO ============ -->
+  <header class="masthead">
+    <p class="eyebrow">Curriculum Vitae <span class="brk">&lt;/&gt;</span></p>
+    <h1 class="name">Tristán Geovanni Domínguez Gómez</h1>
+    <p class="role-tag">Aspirante a <span>Software Developer</span> · Mecatrónica &amp; Sistemas Industriales</p>
+
+    <div class="contact-row">
+      <span class="item">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+        614 721 2390
+      </span>
+      <span class="item">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z" opacity="0"/><path d="M22 6c0-1.1-.9-2-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6z"/><path d="M22 6l-10 7L2 6"/></svg></span>
+        a367583@uach.mx
+      </span>
+      <span class="item">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+        Chihuahua, Chihuahua
+      </span>
+    </div>
+  </header>
+
+  <div class="body-grid">
+
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar">
+
+      <div class="side-block">
+        <p class="side-h">Preparación académica</p>
+        <div class="edu-grid" style="gap:14px;">
+          <div>
+            <b style="display:block;color:#fff;font-size:13.5px;">Ingeniería en Software</b>
+            <span style="font-size:12px;color:#AEBBC5;">Universidad Autónoma de Chihuahua (UACH)</span><br>
+            <span class="mono" style="font-size:11px;color:var(--teal-dim);">En curso</span>
+          </div>
+          <div>
+            <b style="display:block;color:#fff;font-size:13.5px;">Técnico en Mecatrónica</b>
+            <span style="font-size:12px;color:#AEBBC5;">CECyTECH Plantel 21 "Riberas", Chihuahua</span><br>
+            <span class="mono" style="font-size:11px;color:var(--teal-dim);">Titulado</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-block">
+        <p class="side-h">Idiomas</p>
+        <div class="lang-item">
+          <div class="lang-top"><span class="lang-name">Español</span><span class="lang-level">NATIVO</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:100%;"></div></div>
+        </div>
+        <div class="lang-item">
+          <div class="lang-top"><span class="lang-name">Inglés</span><span class="lang-level">B1 · INTERMEDIO</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:55%;"></div></div>
+        </div>
+      </div>
+
+      <div class="side-block">
+        <p class="side-h">Habilidades técnicas</p>
+        <div class="pill-group">
+          <span class="pill">C++</span>
+          <span class="pill">C#</span>
+          <span class="pill">JavaScript</span>
+          <span class="pill">HTML</span>
+          <span class="pill">CSS</span>
+          <span class="pill">Sistemas ERP</span>
+          <span class="pill">Electrónica digital</span>
+          <span class="pill">Electrónica analógica</span>
+          <span class="pill">Automatización</span>
+        </div>
+      </div>
+
+      <div class="side-block">
+        <p class="side-h">Habilidades blandas</p>
+        <ul class="soft-list">
+          <li>Trabajo en equipo</li>
+          <li>Autodidacta</li>
+          <li>Facilidad de aprendizaje</li>
+          <li>Resolución de problemas</li>
+          <li>Comunicación efectiva</li>
+        </ul>
+      </div>
+
+      <div class="side-block">
+        <p class="side-h">Proyectos destacados</p>
+        <div class="proj-card">
+          <b>CHI-IT Control Center</b>
+          Sistema propio para gestión de presupuestos, mantenimientos correctivos/preventivos, bajas y vales — SRK Chihuahua.
+        </div>
+        <div class="proj-card">
+          <b>Programas de producción</b>
+          Desarrollo de sistemas de apoyo a líneas de producción en Jabil Chihuahua.
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- ============ CONTENIDO PRINCIPAL ============ -->
+    <main class="content">
+
+      <!-- OBJETIVO -->
+      <section class="sec">
+        <div class="sec-h"><span class="idx mono">01</span><h2>Objetivo profesional</h2></div>
+        <p class="objetivo-text">
+          Aspirante a <b>Software Developer</b> con formación técnica en mecatrónica y experiencia práctica en entornos
+          industriales, desarrollando sistemas propios para producción y gestión administrativa. Me distinguen mis ganas
+          constantes de aprender, mi capacidad autodidacta para resolver problemas en el entorno de trabajo y mi facilidad
+          para colaborar en equipo dentro de proyectos multidisciplinarios.
+        </p>
+      </section>
+
+      <!-- EXPERIENCIA -->
+      <section class="sec">
+        <div class="sec-h"><span class="idx mono">02</span><h2>Experiencia profesional</h2></div>
+
+        <div class="timeline">
+
+          <div class="tl-item current">
+            <div class="tl-node"></div>
+            <div class="tl-top">
+              <div>
+                <span class="tl-role">Técnico de Sistemas e Ingeniero de Desarrollo</span> ·
+                <span class="tl-org">SRK Chihuahua</span>
+              </div>
+
+            </div>
+            <ul class="tl-list">
+              <li>Diseño y desarrollo de <b>CHI-IT Control Center</b>, sistema propio de gestión de presupuesto, mantenimientos correctivos y preventivos, bajas y vales de equipo.</li>
+              <li>Desarrollo y mejora de sistemas internos para optimizar procesos administrativos del departamento de TI.</li>
+              <li>Soporte técnico y administración de sistemas de la empresa.</li>
+            </ul>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-node"></div>
+            <div class="tl-top">
+              <div>
+                <span class="tl-role">Técnico de Pruebas</span> ·
+                <span class="tl-org">Jabil Chihuahua</span>
+              </div>
+            </div>
+            <ul class="tl-list">
+              <li>Desarrollo de programas de apoyo para líneas de producción.</li>
+              <li>Ejecución de pruebas de calidad y validación de procesos productivos.</li>
+            </ul>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-node"></div>
+            <div class="tl-top">
+              <div>
+                <span class="tl-role">Juez y colaborador en proyectos de robótica educativa</span>
+              </div>
+            </div>
+            <ul class="tl-list">
+              <li>Juez en concursos de robótica para escuelas de nivel medio superior.</li>
+              <li>Participación en el desarrollo de proyectos de robótica junto con estudiantes.</li>
+            </ul>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- EDUCACIÓN (detalle ampliado) -->
+      <section class="sec">
+        <div class="sec-h"><span class="idx mono">03</span><h2>Preparación académica</h2></div>
+        <div class="edu-grid">
+          <div class="edu-item">
+            <div class="edu-left">
+              <b>Ingeniería en Software</b>
+              <span>Universidad Autónoma de Chihuahua (UACH)</span>
+            </div>
+            <span class="edu-status">En curso</span>
+          </div>
+          <div class="edu-item">
+            <div class="edu-left">
+              <b>Técnico en Mecatrónica</b>
+              <span>CECyTECH Plantel 21 "Riberas", Chihuahua</span>
+            </div>
+            <span class="edu-status">Titulado</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+</div>
+
+</body>
+</html>
